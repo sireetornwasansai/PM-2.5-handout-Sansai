@@ -1,0 +1,22 @@
+@import "tailwindcss";
+
+:root {
+  --background: #f6faf9;
+  --foreground: #0f1f2e;
+  --card: #ffffff;
+  --muted: #e6f0ee;
+  --muted-foreground: #4b5f6b;
+  --ring: #0f766e;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-ring: var(--ring);
+  --font-sans: var(--font-thai), ui-sans-serif, system-ui, sans-serif;
+}
+
+body { background: var(--background); color: var(--foreground); }
