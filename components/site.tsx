@@ -12,9 +12,9 @@ const BACKGROUND = "https://images.unsplash.com/photo-1511784515511-89bd28c3ca8f
 const MEDIA = "https://images.unsplash.com/photo-1547710272-bcf8cc66bf67?w=1600&q=80&auto=format&fit=crop";
 
 const book = {
-  title: "คู่มือ อสม. รู้ทันฝุ่น PM 2.5",
-  tagline: "เขตสุขภาพที่ 1",
-  credit: "8 จังหวัดภาคเหนือตอนบน",
+  title: "คู่มือ อสม. รู้ทันฝุ่น PM 2.5",
+  tagline: "เขตสุขภาพที่ 1",
+  credit: "8 จังหวัดภาคเหนือตอน⁠บน",
   genre: "คู่มือพกพา",
   gradient: "from-teal-600 to-emerald-400",
   excerpt: "การดูแลผู้มีอาการเบื้องต้น และการเฝ้าระวังคนในชุมชน",
@@ -45,7 +45,7 @@ export default function Site() {
   if (!reading) {
     return (
       <main className="flex min-h-dvh flex-col items-center justify-center gap-4 px-4 py-8">
-        <h1 className="text-center text-2xl font-bold text-teal-800">คู่มือ อสม. รู้ทันฝุ่น PM 2.5</h1>
+        <h1 className="text-center text-2xl font-bold text-teal-800">คู่มือ อสม. รู้ทันฝุ่น PM 2.5</h1>
         <StatsCards stats={stats} />
         <BookPageCurl book={book} openSignal={openSignal} onOpenChange={handleOpenChange} />
         <button
@@ -67,8 +67,8 @@ export default function Site() {
         mediaType="image"
         mediaSrc={MEDIA}
         bgImageSrc={BACKGROUND}
-        title="คู่มือ อสม.รู้ทันฝุ่น"
-        date="PM 2.5 · เขตสุขภาพที่ 1"
+        title="คู่มือ อสม. รู้ทันฝุ่น"
+        date="PM 2.5 · เขตสุขภาพที่ 1"
         scrollToExpand="เลื่อนลงเพื่ออ่าน ↓"
       >
         <div className="mb-6">
