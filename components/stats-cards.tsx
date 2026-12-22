@@ -9,19 +9,18 @@ export default function StatsCards({ stats }: { stats: Stats | null }) {
     { label: "ยอดเปิดอ่าน", value: stats?.reads, unit: "ครั้ง", Icon: BookOpen, style: "bg-amber-700" },
   ];
   return (
-    <div className="mx-auto w-full max-w-sm">
-      <div className="grid grid-cols-2 gap-3">
+    <div className="mx-auto w-full max-w-sm text-center">
+      <div className="flex justify-center gap-2">
         {cards.map(({ label, value, unit, Icon, style }) => (
-          <div key={label} className={`rounded-2xl p-3 text-center text-white shadow ${style}`}>
-            <p className="flex items-center justify-center gap-1.5 font-semibold">
-              <Icon className="size-5" aria-hidden /> {label}
-            </p>
-            <p className="text-4xl font-bold tabular-nums">{n(value)}</p>
-            <p className="text-sm">{unit}</p>
-          </div>
+          <p key={label} className={`flex items-center gap-1.5 rounded-full px-3 py-1 text-sm text-white shadow-sm ${style}`}>
+            <Icon className="size-4" aria-hidden />
+            {label}
+            <strong className="text-base tabular-nums">{n(value)}</strong>
+            {unit}
+          </p>
         ))}
       </div>
-      <p className="mt-2 text-center text-sm text-muted-foreground">ผู้เข้าชม {n(stats?.visitors)} คน</p>
+      <p className="mt-1 text-xs text-muted-foreground">ผู้เข้าชม {n(stats?.visitors)} คน</p>
     </div>
   );
 }
