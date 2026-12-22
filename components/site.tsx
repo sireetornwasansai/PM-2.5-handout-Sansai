@@ -56,12 +56,12 @@ export default function Site() {
       <main className="flex min-h-dvh flex-col items-center justify-center gap-4 px-4 py-8">
         <header className="text-center">
           <h1 className="text-teal-900">
-            <AnimatedText text={"คู่มือ\u00a0อสม."} className="text-2xl font-bold" staggerDelay={0.06} />
-            <AnimatedText text="รู้ทันฝุ่น" className="mt-1 text-5xl leading-tight font-bold text-teal-700 sm:text-6xl" delay={0.35} staggerDelay={0.07} />
+            <AnimatedText text={"คู่มือ\u00a0อสม."} className="text-lg font-bold" staggerDelay={0.06} />
+            <AnimatedText text="รู้ทันฝุ่น" className="mt-1 text-3xl leading-snug font-bold text-teal-700 sm:text-4xl" delay={0.35} staggerDelay={0.07} />
             <AnimatedText
               text={"PM\u00a02.5"}
               animationType="words"
-              className="mx-auto mt-1 w-fit rounded-full bg-teal-700 px-6 py-1 text-3xl font-bold text-white shadow-md sm:text-4xl"
+              className="mx-auto mt-1 w-fit rounded-full bg-teal-700 px-4 py-0.5 text-lg font-bold text-white shadow-sm sm:text-xl"
               delay={0.8}
             />
           </h1>
