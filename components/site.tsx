@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { BookOpen, Phone } from "lucide-react";
+import { BookOpen, House, Phone } from "lucide-react";
 import BookPageCurl from "@/components/ui/book-page-curl";
 import ScrollExpandMedia from "@/components/ui/scroll-expansion-hero";
 import StatsCards from "@/components/stats-cards";
@@ -42,6 +42,13 @@ export default function Site() {
     }, 1100);
   };
 
+  const goHome = () => {
+    clearTimeout(timer.current);
+    setOpenSignal(0); // otherwise the cover would reopen by itself
+    setReading(false);
+    window.scrollTo(0, 0);
+  };
+
   if (!reading) {
     return (
       <main className="flex min-h-dvh flex-col items-center justify-center gap-4 px-4 py-8">
@@ -77,8 +84,20 @@ export default function Site() {
         <ManualContent />
         <footer className="mt-10 border-t border-teal-900/10 pt-6">
           <StatsCards stats={stats} />
+          <button
+            onClick={goHome}
+            className="mx-auto mt-6 flex items-center gap-2 rounded-full bg-teal-700 px-8 py-3 text-lg font-semibold text-white"
+          >
+            <House className="size-5" aria-hidden /> กลับหน้าแรก
+          </button>
         </footer>
       </ScrollExpandMedia>
+      <button
+        onClick={goHome}
+        className="fixed top-3 left-3 z-50 flex items-center gap-2 rounded-full bg-white/95 px-4 py-2 font-semibold text-teal-900 shadow-lg ring-1 ring-teal-900/15"
+      >
+        <House className="size-5" aria-hidden /> กลับหน้าแรก
+      </button>
       <a
         href="tel:1669"
         className="fixed right-4 bottom-4 z-50 flex items-center gap-2 rounded-full bg-red-600 px-4 py-3 font-semibold text-white shadow-lg"
