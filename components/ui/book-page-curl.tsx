@@ -324,7 +324,7 @@ export default function BookCardDemo({
         onPointerEnter={(event) => handleHover(event, true)}
         onPointerLeave={(event) => handleHover(event, false)}
         onKeyDown={handleKeyDown}
-        className="relative -mb-20 h-80 w-md origin-top scale-75 sm:mb-0 cursor-grab touch-none rounded-2xl outline-none select-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-8 focus-visible:ring-offset-background active:cursor-grabbing sm:scale-100"
+        className="relative mb-16 h-80 w-md origin-top scale-[1.2] sm:mb-32 cursor-grab touch-pan-y rounded-2xl outline-none select-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-8 focus-visible:ring-offset-background active:cursor-grabbing sm:scale-[1.4]"
       >
         <motion.div style={{ x: shift }} className="absolute inset-0">
           <div className="absolute top-0 left-1/2 h-80 w-56">
