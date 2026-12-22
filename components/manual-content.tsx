@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import ShareButton from "@/components/share-button";
 import ManualPreview from "@/components/manual-preview";
 
 function Section({ title, children }: { title: string; children: ReactNode }) {
@@ -193,6 +194,7 @@ export default function ManualContent() {
             บันทึกแผ่น คิวอาร์โค้ด
           </a>
         </div>
+        <ShareButton />
       </Section>
     </article>
   );

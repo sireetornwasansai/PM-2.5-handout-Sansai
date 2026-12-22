@@ -5,6 +5,7 @@ import { BookOpen, House, Phone } from "lucide-react";
 import BookPageCurl from "@/components/ui/book-page-curl";
 import ScrollExpandMedia from "@/components/ui/scroll-expansion-hero";
 import StatsCards from "@/components/stats-cards";
+import ShareButton from "@/components/share-button";
 import ManualContent from "@/components/manual-content";
 import { trackEvent, type Stats } from "@/lib/stats";
 
@@ -61,6 +62,7 @@ export default function Site() {
         >
           <BookOpen className="size-5" aria-hidden /> เปิดอ่านคู่มือ
         </button>
+        <ShareButton />
         <a href="tel:1669" className="flex items-center gap-2 font-semibold text-red-700">
           <Phone className="size-4" aria-hidden /> เจ็บป่วยฉุกเฉิน โทร 1669
         </a>
