@@ -20,7 +20,6 @@ export default function StatsCards({ stats }: { stats: Stats | null }) {
           </p>
         ))}
       </div>
-      <p className="mt-1 text-xs text-muted-foreground">ผู้เข้าชม {n(stats?.visitors)} คน</p>
     </div>
   );
 }

@@ -66,7 +66,7 @@ export default function Site() {
             />
           </h1>
           <p className="mt-2 text-sm font-semibold text-muted-foreground">
-            {"เขตสุขภาพที่\u00a01 · 8\u00a0จังหวัดภาคเหนือตอน\u2060บน"}
+            {"เขตสุขภาพที่\u00a01"}
           </p>
         </header>
         <StatsCards stats={stats} />
@@ -78,9 +78,6 @@ export default function Site() {
           <BookOpen className="size-5" aria-hidden /> เปิดอ่านคู่มือ
         </button>
         <ShareButton />
-        <a href="tel:1669" className="flex items-center gap-2 font-semibold text-red-700">
-          <Phone className="size-4" aria-hidden /> เจ็บป่วยฉุกเฉิน โทร 1669
-        </a>
       </main>
     );
   }
