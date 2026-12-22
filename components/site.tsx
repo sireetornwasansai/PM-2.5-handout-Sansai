@@ -5,6 +5,7 @@ import { BookOpen, House, Phone } from "lucide-react";
 import BookPageCurl from "@/components/ui/book-page-curl";
 import ScrollExpandMedia from "@/components/ui/scroll-expansion-hero";
 import StatsCards from "@/components/stats-cards";
+import AnimatedText from "@/components/ui/animated-text";
 import ShareButton from "@/components/share-button";
 import ManualContent from "@/components/manual-content";
 import { trackEvent, type Stats } from "@/lib/stats";
@@ -53,7 +54,21 @@ export default function Site() {
   if (!reading) {
     return (
       <main className="flex min-h-dvh flex-col items-center justify-center gap-4 px-4 py-8">
-        <h1 className="text-center text-2xl font-bold text-teal-800">คู่มือ อสม. รู้ทันฝุ่น PM 2.5</h1>
+        <header className="text-center">
+          <h1 className="text-teal-900">
+            <AnimatedText text={"คู่มือ\u00a0อสม."} className="text-2xl font-bold" staggerDelay={0.06} />
+            <AnimatedText text="รู้ทันฝุ่น" className="mt-1 text-5xl leading-tight font-bold text-teal-700 sm:text-6xl" delay={0.35} staggerDelay={0.07} />
+            <AnimatedText
+              text={"PM\u00a02.5"}
+              animationType="words"
+              className="mx-auto mt-1 w-fit rounded-full bg-teal-700 px-6 py-1 text-3xl font-bold text-white shadow-md sm:text-4xl"
+              delay={0.8}
+            />
+          </h1>
+          <p className="mt-2 text-sm font-semibold text-muted-foreground">
+            {"เขตสุขภาพที่\u00a01 · 8\u00a0จังหวัดภาคเหนือตอน\u2060บน"}
+          </p>
+        </header>
         <StatsCards stats={stats} />
         <BookPageCurl book={book} openSignal={openSignal} onOpenChange={handleOpenChange} />
         <button
