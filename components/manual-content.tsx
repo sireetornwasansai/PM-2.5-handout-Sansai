@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { Phone } from "lucide-react";
 import ShareButton from "@/components/share-button";
 import ManualPreview from "@/components/manual-preview";
 
@@ -162,12 +163,17 @@ export default function ManualContent() {
       </Section>
 
       <Section title="9. ช่องทางติดต่อด่วนและประสานงาน">
-        <a href="tel:1669" className="flex justify-between gap-4 rounded-lg bg-muted p-4">
-          <span>เจ็บป่วยฉุกเฉิน (ฟรี ตลอด 24 ชั่วโมง)</span><strong className="text-red-700">1669</strong>
-        </a>
-        <a href="tel:1478" className="flex justify-between gap-4 rounded-lg bg-muted p-4">
-          <span>สายด่วนกรมอนามัย (คำแนะนำด้านฝุ่น PM 2.5)</span><strong className="text-red-700">1478</strong>
-        </a>
+        {[
+          ["1669", "เจ็บป่วยฉุกเฉิน (ฟรี ตลอด 24\u00a0ชั่วโมง)", "bg-red-600 hover:bg-red-700"],
+          ["1478", "สายด่วนกรมอนามัย (คำแนะนำด้านฝุ่น PM\u00a02.5)", "bg-teal-700 hover:bg-teal-800"],
+        ].map(([number, label, color]) => (
+          <a key={number} href={`tel:${number}`} className="flex items-center justify-between gap-4 rounded-lg bg-muted p-4">
+            <span>{label}</span>
+            <span className={`flex shrink-0 items-center gap-2 rounded-full px-4 py-2 font-bold text-white ${color}`}>
+              <Phone className="size-5" aria-hidden /> โทร {number}
+            </span>
+          </a>
+        ))}
         <p className="rounded-lg bg-muted p-4">หน่วยบริการประจำพื้นที่: รพ.⁠สต. / โรงพยาบาลในพื้นที่ (8 จังหวัดเขตสุขภาพที่ 1)</p>
         <p className="text-center text-muted-foreground">ขอบคุณพลัง อสม. ที่ร่วมดูแลสุขภาพคนในชุมชนให้ปลอดภัยจากฝุ่น PM 2.5 อย่างต่อเนื่อง</p>
       </Section>

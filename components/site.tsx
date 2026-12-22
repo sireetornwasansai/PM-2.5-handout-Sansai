@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { BookOpen, House, Phone } from "lucide-react";
+import { BookOpen, House } from "lucide-react";
 import BookPageCurl from "@/components/ui/book-page-curl";
 import ScrollExpandMedia from "@/components/ui/scroll-expansion-hero";
 import StatsCards from "@/components/stats-cards";
@@ -112,12 +112,6 @@ export default function Site() {
       >
         <House className="size-5" aria-hidden /> กลับหน้าแรก
       </button>
-      <a
-        href="tel:1669"
-        className="fixed right-4 bottom-4 z-50 flex items-center gap-2 rounded-full bg-red-600 px-4 py-3 font-semibold text-white shadow-lg"
-      >
-        <Phone className="size-5" aria-hidden /> 1669
-      </a>
     </main>
   );
 }
