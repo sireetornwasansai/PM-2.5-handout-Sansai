@@ -176,12 +176,21 @@ export default function ManualContent() {
       </Section>
 
       <Section title="QR code สำหรับแชร์คู่มือ">
+        <div className="grid gap-6 text-center sm:grid-cols-2">
+          {[
+            ["/qr.png", "ทางเลือกที่ 1"],
+            ["/qr-alt.png", "ทางเลือกที่ 2"],
+          ].map(([src, label]) => (
+            <figure key={src}>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={src} alt={`QR code เข้าถึงคู่มือ ${label}`} className="mx-auto w-56" />
+              <figcaption className="mt-2 font-semibold">{label}</figcaption>
+            </figure>
+          ))}
+        </div>
         <div className="text-center">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/qr.png" alt="QR code เปิดเว็บคู่มือ" className="mx-auto w-56" />
-          <p className="break-all">pm25healthregion1.vercel.app</p>
-          <a href="/qr.png" download="QR_PM25.png" className="mt-2 inline-block rounded-full bg-teal-700 px-6 py-3 font-semibold text-white">
-            บันทึก QR code
+          <a href="/qr-card.png" download="QR_PM25.png" className="inline-block rounded-full bg-teal-700 px-6 py-3 font-semibold text-white">
+            บันทึกแผ่น QR code
           </a>
         </div>
       </Section>
