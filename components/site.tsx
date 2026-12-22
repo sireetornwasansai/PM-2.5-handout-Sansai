@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { BookOpen, Phone } from "lucide-react";
 import BookPageCurl from "@/components/ui/book-page-curl";
 import ScrollExpandMedia from "@/components/ui/scroll-expansion-hero";
+import StatsCards from "@/components/stats-cards";
 import ManualContent from "@/components/manual-content";
 import { trackEvent, type Stats } from "@/lib/stats";
 
@@ -19,16 +20,6 @@ const book = {
   excerpt: "การดูแลผู้มีอาการเบื้องต้น และการเฝ้าระวังคนในชุมชน",
   coverImage: "/pages/p-1.jpg",
 };
-
-function StatsLine({ stats }: { stats: Stats | null }) {
-  if (!stats) return null;
-  const n = (v: number) => v.toLocaleString("th-TH");
-  return (
-    <p className="text-center text-sm text-muted-foreground">
-      ผู้เข้าชม {n(stats.visitors)} คน · เปิดเข้าใช้งาน {n(stats.visits)} ครั้ง · เปิดอ่าน {n(stats.reads)} ครั้ง
-    </p>
-  );
-}
 
 export default function Site() {
   const [reading, setReading] = useState(false);
@@ -55,6 +46,7 @@ export default function Site() {
     return (
       <main className="flex min-h-dvh flex-col items-center justify-center gap-4 px-4 py-8">
         <h1 className="text-center text-2xl font-bold text-teal-800">คู่มือ อสม. รู้ทันฝุ่น PM 2.5</h1>
+        <StatsCards stats={stats} />
         <BookPageCurl book={book} openSignal={openSignal} onOpenChange={handleOpenChange} />
         <button
           onClick={() => setOpenSignal((v) => v + 1)}
@@ -65,7 +57,6 @@ export default function Site() {
         <a href="tel:1669" className="flex items-center gap-2 font-semibold text-red-700">
           <Phone className="size-4" aria-hidden /> เจ็บป่วยฉุกเฉิน โทร 1669
         </a>
-        <StatsLine stats={stats} />
       </main>
     );
   }
@@ -80,9 +71,12 @@ export default function Site() {
         date="PM 2.5 · เขตสุขภาพที่ 1"
         scrollToExpand="เลื่อนลงเพื่ออ่าน ↓"
       >
+        <div className="mb-6">
+          <StatsCards stats={stats} />
+        </div>
         <ManualContent />
         <footer className="mt-10 border-t border-teal-900/10 pt-6">
-          <StatsLine stats={stats} />
+          <StatsCards stats={stats} />
         </footer>
       </ScrollExpandMedia>
       <a

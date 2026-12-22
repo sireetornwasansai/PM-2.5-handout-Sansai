@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import ManualPreview from "@/components/manual-preview";
 
 function Section({ title, children }: { title: string; children: ReactNode }) {
   return (
@@ -171,16 +172,18 @@ export default function ManualContent() {
       </Section>
 
       <Section title="ดูคู่มือฉบับต้นฉบับ">
-        <a href="/manual.pdf" download className="inline-block rounded-full bg-teal-700 px-6 py-3 font-semibold text-white">ดาวน์โหลด PDF</a>
-        <details>
-          <summary className="cursor-pointer font-semibold">ดูเป็นภาพทีละหน้า</summary>
-          <div className="mt-4 space-y-4">
-            {[1, 2, 3, 4, 5, 6].map((p) => (
-              // eslint-disable-next-line @next/next/no-img-element
-              <img key={p} src={`/pages/p-${p}.jpg`} alt={p === 1 ? "ปกคู่มือ" : `คู่มือหน้า ${p - 1}`} loading="lazy" className="w-full rounded-lg ring-1 ring-teal-900/10" />
-            ))}
-          </div>
-        </details>
+        <ManualPreview />
+      </Section>
+
+      <Section title="QR code สำหรับแชร์คู่มือ">
+        <div className="text-center">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src="/qr.png" alt="QR code เปิดเว็บคู่มือ" className="mx-auto w-56" />
+          <p className="break-all">pm25healthregion1.vercel.app</p>
+          <a href="/qr.png" download="QR_PM25.png" className="mt-2 inline-block rounded-full bg-teal-700 px-6 py-3 font-semibold text-white">
+            บันทึก QR code
+          </a>
+        </div>
       </Section>
     </article>
   );
