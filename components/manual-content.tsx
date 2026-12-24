@@ -22,11 +22,19 @@ function Danger({ title, items }: { title: string; items: string[] }) {
 }
 
 const levels = [
-  ["สีฟ้า", "คุณภาพอากาศดีมาก", "ฝุ่นน้อยมาก ทำกิจกรรมกลางแจ้งได้ตามปกติ", "bg-sky-100 text-sky-800"],
-  ["สีเขียว", "คุณภาพอากาศดี", "ทำกิจกรรมกลางแจ้งได้ตามปกติ กลุ่มเสี่ยงสังเกตอาการหากออกกำลังกายนาน", "bg-green-100 text-green-800"],
-  ["สีเหลือง", "ปานกลาง", "ประชาชนทั่วไปทำกิจกรรมได้ตามปกติ ส่วนกลุ่มเสี่ยงควรลดเวลาทำกิจกรรมกลางแจ้งและสังเกตอาการผิดปกติ", "bg-yellow-100 text-yellow-800"],
-  ["สีส้ม", "เริ่มมีผลกระทบต่อสุขภาพ", "ทุกคนควรลดเวลาทำกิจกรรมกลางแจ้ง สวมหน้ากากป้องกันฝุ่นเมื่อออกนอกบ้าน ส่วนกลุ่มเสี่ยงควรงดกิจกรรมกลางแจ้งและเฝ้าระวังอาการใกล้ชิด", "bg-orange-100 text-orange-800"],
-  ["สีแดง", "มีผลกระทบต่อสุขภาพ", "งดกิจกรรมกลางแจ้งทุกคน สวมหน้ากากป้องกันฝุ่นตลอดเวลาเมื่ออยู่นอกอาคาร หากมีอาการผิดปกติให้รีบพบแพทย์หรือปรึกษาเจ้าหน้าที่สาธารณสุขทันที", "bg-red-100 text-red-800"],
+  ["สีฟ้า", "0 – 15.0", "คุณภาพอากาศดีมาก", "ฝุ่นน้อยมาก ทำกิจกรรมกลางแจ้งได้ตามปกติ", "bg-sky-100 text-sky-800"],
+  ["สีเขียว", "15.1 – 25.0", "คุณภาพอากาศดี", "ทำกิจกรรมกลางแจ้งได้ตามปกติ กลุ่มเสี่ยงสังเกตอาการหากออกกำลังกายนาน", "bg-green-100 text-green-800"],
+  ["สีเหลือง", "25.1 – 37.5", "ปานกลาง", "ประชาชนทั่วไปทำกิจกรรมได้ตามปกติ ส่วนกลุ่มเสี่ยงควรลดเวลาทำกิจกรรมกลางแจ้งและสังเกตอาการผิดปกติ", "bg-yellow-100 text-yellow-800"],
+  ["สีส้ม", "37.6 – 75.0", "เริ่มมีผลกระทบต่อสุขภาพ", "ทุกคนควรลดเวลาทำกิจกรรมกลางแจ้ง สวมหน้ากากป้องกันฝุ่นเมื่อออกนอกบ้าน ส่วนกลุ่มเสี่ยงควรงดกิจกรรมกลางแจ้งและเฝ้าระวังอาการใกล้ชิด", "bg-orange-100 text-orange-800"],
+  ["สีแดง", "75.1 ขึ้นไป", "มีผลกระทบต่อสุขภาพ", "งดกิจกรรมกลางแจ้งทุกคน สวมหน้ากากป้องกันฝุ่นตลอดเวลาเมื่ออยู่นอกอาคาร หากมีอาการผิดปกติให้รีบพบแพทย์หรือปรึกษาเจ้าหน้าที่สาธารณสุขทันที", "bg-red-100 text-red-800"],
+];
+
+const tips = [
+  ["😷", "สวมหน้ากากที่ได้มาตรฐาน"],
+  ["🏠", "ปิดหน้าต่าง ลดฝุ่นเข้าบ้าน"],
+  ["🌀", "ใช้เครื่องฟอกอากาศเมื่อเป็นไปได้"],
+  ["🚫", "หลีกเลี่ยงกิจกรรมกลางแจ้งเมื่อฝุ่นสูง"],
+  ["🥛", "ดื่มน้ำสะอาด ดูแลสุขภาพ"],
 ];
 
 const riskGroups = [
@@ -47,14 +55,37 @@ export default function ManualContent() {
       </p>
 
       <Section title="1. อ่านค่าฝุ่นให้เป็น เตือนคนในบ้านได้ทัน (5 สีเตือนภัย)">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src="/pm25-levels-header.jpg" alt="ระดับสีฝุ่น PM 2.5 และแนวทางปฏิบัติตัว" className="w-full rounded-lg" />
+        <p className="text-sm text-muted-foreground">ค่า PM 2.5 เฉลี่ย 24 ชั่วโมง หน่วยเป็นไมโครกรัมต่อลูกบาศก์เมตร (มคก./ลบ.ม.)</p>
         <ul className="space-y-2">
-          {levels.map(([color, meaning, advice, style]) => (
+          {levels.map(([color, range, meaning, advice, style]) => (
             <li key={color} className={`rounded-lg p-4 ${style}`}>
-              <p className="font-bold">{color} — {meaning}</p>
+              <p className="flex flex-wrap items-baseline justify-between gap-x-3 font-bold">
+                <span>{color}: {meaning}</span>
+                <span className="text-2xl tabular-nums">{range}</span>
+              </p>
               <p className="text-foreground">{advice}</p>
             </li>
           ))}
         </ul>
+        <h3 className="font-bold text-teal-800">คำแนะนำเพิ่มเติมเพื่อสุขภาพที่ดี</h3>
+        <ul className="grid grid-cols-2 gap-2 text-center sm:grid-cols-5">
+          {tips.map(([icon, text]) => (
+            <li key={text} className="rounded-lg bg-sky-50 p-3 text-base last:col-span-2 sm:last:col-span-1">
+              <span className="block text-3xl" aria-hidden>{icon}</span>
+              {text}
+            </li>
+          ))}
+        </ul>
+        <div className="flex flex-col items-center gap-2 rounded-lg bg-sky-50 p-4 text-center">
+          <p className="font-bold">ตรวจค่าฝุ่นแบบเรียลไทม์ที่ Air4Thai</p>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src="/qr-air4thai.png" alt="คิวอาร์โค้ดเปิดเว็บ Air4Thai" className="w-40 rounded-lg" />
+          <a href="http://air4thai.pcd.go.th" target="_blank" rel="noreferrer" className="rounded-full bg-teal-700 px-6 py-3 font-semibold text-white">
+            เปิด air4thai.pcd.go.th
+          </a>
+        </div>
         <p className="text-sm text-muted-foreground">
           ติดตามสถานการณ์ค่าฝุ่นและคำแนะนำเพิ่มเติมได้ทางระบบรายงานด้านการแพทย์และสาธารณสุข (เช่น{" "}
           <a className="underline" href="https://pm25.moph.go.th" target="_blank" rel="noreferrer">pm25.moph.go.th</a>) หรือสายด่วนกรมอนามัย โทร. 1478
