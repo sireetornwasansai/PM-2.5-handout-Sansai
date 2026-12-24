@@ -29,14 +29,6 @@ const levels = [
   ["สีแดง", "75.1 ขึ้นไป", "มีผลกระทบต่อสุขภาพ", "งดกิจกรรมกลางแจ้งทุกคน สวมหน้ากากป้องกันฝุ่นตลอดเวลาเมื่ออยู่นอกอาคาร หากมีอาการผิดปกติให้รีบพบแพทย์หรือปรึกษาเจ้าหน้าที่สาธารณสุขทันที", "bg-red-100 text-red-800"],
 ];
 
-const tips = [
-  ["😷", "สวมหน้ากากที่ได้มาตรฐาน"],
-  ["🏠", "ปิดหน้าต่าง ลดฝุ่นเข้าบ้าน"],
-  ["🌀", "ใช้เครื่องฟอกอากาศเมื่อเป็นไปได้"],
-  ["🚫", "หลีกเลี่ยงกิจกรรมกลางแจ้งเมื่อฝุ่นสูง"],
-  ["🥛", "ดื่มน้ำสะอาด ดูแลสุขภาพ"],
-];
-
 const riskGroups = [
   ["เด็กเล็ก", "ระบบทางเดินหายใจและภูมิคุ้มกันยังพัฒนาไม่เต็มที่ สังเกตอาการซึม งอแงผิดปกติ หายใจเร็ว หรือไอถี่"],
   ["ผู้สูงอายุ", "มักมีโรคประจำตัวและภูมิต้านทานลดลง หมั่นสังเกตอาการอ่อนเพลีย ไอ หรืออาการของโรคเดิมที่กำเริบ"],
@@ -69,22 +61,15 @@ export default function ManualContent() {
             </li>
           ))}
         </ul>
-        <h3 className="font-bold text-teal-800">คำแนะนำเพิ่มเติมเพื่อสุขภาพที่ดี</h3>
-        <ul className="grid grid-cols-2 gap-2 text-center sm:grid-cols-5">
-          {tips.map(([icon, text]) => (
-            <li key={text} className="rounded-lg bg-sky-50 p-3 text-base last:col-span-2 sm:last:col-span-1">
-              <span className="block text-3xl" aria-hidden>{icon}</span>
-              {text}
-            </li>
-          ))}
-        </ul>
-        <div className="flex flex-col items-center gap-2 rounded-lg bg-sky-50 p-4 text-center">
-          <p className="font-bold">ตรวจค่าฝุ่นแบบเรียลไทม์ที่ Air4Thai</p>
+        <div className="flex items-center justify-center gap-3 rounded-lg bg-sky-50 p-3">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/qr-air4thai.png" alt="คิวอาร์โค้ดเปิดเว็บ Air4Thai" className="w-40 rounded-lg" />
-          <a href="http://air4thai.pcd.go.th" target="_blank" rel="noreferrer" className="rounded-full bg-teal-700 px-6 py-3 font-semibold text-white">
-            เปิด air4thai.pcd.go.th
-          </a>
+          <img src="/qr-air4thai.png" alt="คิวอาร์โค้ดเปิดเว็บ Air4Thai" className="size-20 shrink-0 rounded" />
+          <div className="space-y-1">
+            <p className="text-sm font-bold">ตรวจค่าฝุ่นแบบเรียลไทม์ที่ Air4Thai</p>
+            <a href="http://air4thai.pcd.go.th" target="_blank" rel="noreferrer" className="inline-block rounded-full bg-teal-700 px-3 py-1.5 text-sm font-semibold text-white">
+              เปิด air4thai.pcd.go.th
+            </a>
+          </div>
         </div>
         <p className="text-sm text-muted-foreground">
           ติดตามสถานการณ์ค่าฝุ่นและคำแนะนำเพิ่มเติมได้ทางระบบรายงานด้านการแพทย์และสาธารณสุข (เช่น{" "}
