@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { BookOpen, House } from "lucide-react";
+import { BookOpen, ChevronRight, House } from "lucide-react";
 import BookPageCurl from "@/components/ui/book-page-curl";
 import ScrollExpandMedia from "@/components/ui/scroll-expansion-hero";
 import StatsCards from "@/components/stats-cards";
@@ -22,6 +22,14 @@ const book = {
   excerpt: "การดูแลผู้มีอาการเบื้องต้น และการเฝ้าระวังคนในชุมชน",
   coverImage: "/pages/p-1.jpg",
 };
+
+function Spark({ className }: { className: string }) {
+  return (
+    <svg viewBox="0 0 24 32" className={`pointer-events-none absolute h-8 w-6 stroke-amber-400 ${className}`} strokeWidth="4" strokeLinecap="round" aria-hidden>
+      <path d="M4 8 11 3M7 17l13-3M5 26l10 4" />
+    </svg>
+  );
+}
 
 export default function Site() {
   const [reading, setReading] = useState(false);
@@ -53,30 +61,41 @@ export default function Site() {
 
   if (!reading) {
     return (
-      <main className="flex min-h-dvh flex-col items-center justify-center gap-4 px-4 py-8">
-        <header className="text-center">
-          <h1 className="text-teal-900">
-            <AnimatedText text={"คู่มือ\u00a0อสม."} className="text-lg font-bold" staggerDelay={0.06} />
-            <AnimatedText text="รู้ทันฝุ่น" className="mt-1 text-3xl leading-snug font-bold text-teal-700 sm:text-4xl" delay={0.35} staggerDelay={0.07} />
+      <main className="flex min-h-dvh flex-col items-center gap-4 relative isolate overflow-hidden bg-[#e3f7f8] px-4 pt-6 pb-20">
+        <div aria-hidden className="absolute inset-x-0 top-0 -z-10 h-1/2 bg-[url(/bg.jpg)] bg-[length:100%_auto] bg-top bg-no-repeat sm:bg-cover [mask-image:linear-gradient(to_bottom,black_65%,transparent)]" />
+        <div aria-hidden className="absolute inset-x-0 bottom-0 -z-10 h-2/5 bg-[url(/bg.jpg)] bg-[length:100%_auto] bg-bottom bg-no-repeat sm:bg-cover [mask-image:linear-gradient(to_top,black_65%,transparent)]" />
+        <header className="text-center [text-shadow:0_0_10px_#fff,0_0_4px_#fff]">
+          <h1 className="font-display text-teal-900">
+            <AnimatedText text={"คู่มือ\u00a0อสม."} className="text-2xl font-semibold" staggerDelay={0.06} />
+            <span className="relative mx-auto block w-fit px-8">
+              <Spark className="top-2 left-0 -scale-x-100" />
+              <AnimatedText text="รู้ทันฝุ่น" className="text-5xl leading-snug font-semibold text-teal-700 sm:text-6xl" delay={0.35} staggerDelay={0.07} />
+              <Spark className="top-2 right-0" />
+            </span>
             <AnimatedText
               text={"PM\u00a02.5"}
               animationType="words"
-              className="mx-auto mt-1 w-fit rounded-full bg-teal-700 px-4 py-0.5 text-lg font-bold text-white shadow-sm sm:text-xl"
+              className="mx-auto w-fit rounded-full bg-teal-800 px-8 text-3xl leading-normal font-semibold text-white shadow-md [text-shadow:none]"
               delay={0.8}
             />
           </h1>
-          <p className="mt-2 text-sm font-semibold text-muted-foreground">
+          <p className="mt-2 flex items-center justify-center gap-3 font-display font-medium text-teal-900 before:h-0.5 before:w-12 before:bg-teal-700/60 after:h-0.5 after:w-12 after:bg-teal-700/60">
             {"เขตสุขภาพที่\u00a01"}
           </p>
         </header>
         <StatsCards stats={stats} />
         <BookPageCurl book={book} openSignal={openSignal} onOpenChange={handleOpenChange} />
-        <button
-          onClick={() => setOpenSignal((v) => v + 1)}
-          className="flex items-center gap-2 rounded-full bg-teal-700 px-8 py-3 text-lg font-semibold text-white shadow hover:bg-teal-800"
-        >
-          <BookOpen className="size-5" aria-hidden /> เปิดอ่านคู่มือ
-        </button>
+        <div className="relative w-full max-w-xs px-6">
+          <Spark className="top-1/2 left-0 -translate-y-1/2 -scale-x-100" />
+          <button
+            onClick={() => setOpenSignal((v) => v + 1)}
+            className="flex w-full items-center justify-center gap-3 rounded-full border-2 border-white bg-gradient-to-b from-teal-600 to-teal-900 py-3.5 font-display text-xl font-medium text-white shadow-lg shadow-teal-900/30 transition active:scale-95"
+          >
+            <BookOpen className="size-6" aria-hidden /> เปิดอ่านคู่มือ
+            <ChevronRight className="size-5" aria-hidden />
+          </button>
+          <Spark className="top-1/2 right-0 -translate-y-1/2" />
+        </div>
         <ShareButton />
       </main>
     );

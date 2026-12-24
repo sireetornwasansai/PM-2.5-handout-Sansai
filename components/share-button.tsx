@@ -30,7 +30,7 @@ export default function ShareButton() {
     <div className="flex flex-col items-center gap-2">
       <button
         onClick={share}
-        className="flex items-center gap-2 rounded-full border-2 border-teal-700 bg-white px-8 py-3 text-lg font-semibold text-teal-800 hover:bg-teal-50"
+        className="flex items-center gap-2 rounded-full border-2 border-teal-700 bg-white px-10 py-2.5 font-display text-lg font-medium shadow-md text-teal-800 hover:bg-teal-50"
       >
         {message.startsWith("คัดลอกลิงก์แล้ว") ? <Check className="size-5" aria-hidden /> : <Share2 className="size-5" aria-hidden />}
         แชร์คู่มือ

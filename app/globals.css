@@ -16,6 +16,7 @@
   --color-muted: var(--muted);
   --color-muted-foreground: var(--muted-foreground);
   --color-ring: var(--ring);
+  --font-display: var(--font-mitr), var(--font-thai), sans-serif;
   --font-sans: var(--font-thai), ui-sans-serif, system-ui, sans-serif;
 }
 
